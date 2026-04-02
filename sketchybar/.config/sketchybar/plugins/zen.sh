@@ -12,8 +12,7 @@ zen_on() {
              --set spotify.play updates=off \
              --set brew drawing=off \
              --set volume drawing=off \
-             --set github.bell drawing=off \
-             --set weather drawing=off 
+             --set github.bell drawing=off
 }
 
 zen_off() {

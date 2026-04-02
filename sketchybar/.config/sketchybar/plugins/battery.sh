@@ -11,29 +11,29 @@ fi
 
 case ${PERCENTAGE} in
   [8-9][0-9] | 100)
-    ICON="􀛨"
+    ICON="􀛨 "
     ICON_COLOR=$BATTERY_1
     ;;
   7[0-9])
-    ICON="􀺸"
+    ICON="􀺸 "
     ICON_COLOR=$BATTERY_2
     ;;
   [4-6][0-9])
-    ICON="􀺶"
+    ICON="􀺶 "
     ICON_COLOR=$BATTERY_3
     ;;
   [1-3][0-9])
-      ICON="􀛩"
+      ICON="􀛩 "
     ICON_COLOR=$BATTERY_4
     ;;
   [0-9])
-    ICON="􀛪"
+    ICON="􀛪 "
     ICON_COLOR=$BATTERY_5
     ;;
 esac
 
 if [[ "$CHARGING" != "" ]]; then
-  ICON="􀢋"
+  ICON="􀢋 "
   ICON_COLOR=$YELLOW
 fi
 

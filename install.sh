@@ -3,7 +3,7 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-PACKAGES=(nvim tmux cmux aerospace sketchybar iterm zed)
+PACKAGES=(nvim tmux cmux aerospace sketchybar iterm zed ghostty)
 
 info()  { printf "\033[1;34m[info]\033[0m  %s\n" "$1"; }
 ok()    { printf "\033[1;32m[ok]\033[0m    %s\n" "$1"; }
@@ -28,6 +28,7 @@ BACKUP_TARGETS=(
     "sketchybar:.config/sketchybar"
     "iterm:.config/iterm2"
     "zed:.config/zed"
+    "ghostty:.config/ghostty"
 )
 
 HAS_EXISTING=false

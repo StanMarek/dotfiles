@@ -3,11 +3,8 @@
 ### START-OF-ICON-MAP
 function __icon_map() {
     case "$1" in
-   "live")
+   "Live")
         icon_result=":ableton:"
-        ;; 
-   "Ghostty")
-        icon_result=":ghostty:"
         ;;
    "Adobe Bridge"*)
         icon_result=":adobe_bridge:"
@@ -47,6 +44,9 @@ function __icon_map() {
         ;;
    "Anytype")
         icon_result=":anytype:"
+        ;;
+   "Apidog")
+        icon_result=":postman:"
         ;;
    "App Eraser")
         icon_result=":app_eraser:"
@@ -95,6 +95,9 @@ function __icon_map() {
         ;;
    "Brave Browser")
         icon_result=":brave_browser:"
+        ;;
+   "Cursor")
+        icon_result=":cursor:"
         ;;
    "Calculator" | "Calculette")
         icon_result=":calculator:"
@@ -189,7 +192,7 @@ function __icon_map() {
    "Firefox")
         icon_result=":firefox:"
         ;;
-   "Firefox Developer Edition" | "Firefox Nightly")
+   "Firefox Developer Edition" | "Firefox Nightly" | "Zen")
         icon_result=":firefox_developer_edition:"
         ;;
    "Folx")
@@ -402,6 +405,9 @@ function __icon_map() {
    "OpenVPN Connect")
         icon_result=":openvpn_connect:"
         ;;
+   "Pritunl")
+        icon_result=":vpn:"
+        ;;
    "Opera")
         icon_result=":opera:"
         ;;
@@ -532,7 +538,7 @@ function __icon_map() {
         icon_result=":telegram:"
         ;;
    "Terminal" | "终端")
-        icon_result=":terminal:"
+        rcon_result=":terminal:"
         ;;
    "Typora")
         icon_result=":text:"
@@ -627,16 +633,15 @@ function __icon_map() {
    "Zotero")
         icon_result=":zotero:"
         ;;
-     "Zen")
-        icon_result=":firefox:"
+      "Ghostty")
+        icon_result=":ghostty:"
         ;;
-   "Zulip")
+      "Zulip")
         icon_result=":zulip:"
         ;;
     *)
         icon_result=":default:"
         ;;
-    
     esac
 }
 ### END-OF-ICON-MAP

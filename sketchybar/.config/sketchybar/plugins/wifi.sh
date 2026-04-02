@@ -6,8 +6,7 @@ update() {
   IP="$(ipconfig getifaddr en0)"
 
   ICON="$([ -n "$IP" ] && echo "$WIFI_CONNECTED" || echo "$WIFI_DISCONNECTED")"
-  # LABEL="$([ -n "$IP" ] && echo "$SSID ($IP)" || echo "Disconnected")"
-  LABEL="$([ -n "$IP" ] && echo "IP: ($IP)" || echo "Disconnected")"
+  LABEL="$([ -n "$IP" ] && echo "$SSID ($IP)" || echo "Disconnected")"
 
   sketchybar --set $NAME icon="$ICON" label="$LABEL"
 }

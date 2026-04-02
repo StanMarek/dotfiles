@@ -1,10 +1,10 @@
 #!/bin/bash
 
 calendar=(
-  icon=󰃰
-  icon.color=0xffed8796
+  icon=􀐫
   icon.font="$FONT:Black:12.0"
-  icon.padding_right=$PADDINGS
+  icon.color=$RED
+  icon.padding_right=0
   label.align=right
   padding_left=15
   update_freq=30

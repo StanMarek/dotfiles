@@ -7,18 +7,18 @@
 after-login-command = []
 
 
-# You can use it to add commands that run after AeroSpace startup
+# You can use it to add commands that run after AeroSpace startup.
 # 'after-startup-command' is run after 'after-login-command'
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
-  'exec-and-forget brew services restart sketchybar',
-  # 'exec-and-forget brew services restart borders',
+    'exec-and-forget sketchybar',
+    'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0',
 ]
 
 exec-on-workspace-change = [
-  '/bin/bash',
-  '-c',
-  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
+    '/bin/bash',
+    '-c',
+    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
 
 # Start AeroSpace at login
@@ -31,7 +31,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 # See: https://nikitabobko.github.io/AeroSpace/guide#layouts
 # The 'accordion-padding' specifies the size of accordion padding
 # You can set 0 to disable the padding feature
-accordion-padding = 80
+accordion-padding = 100
 
 # Possible values: tiles|accordion
 default-root-container-layout = 'accordion'
@@ -48,7 +48,7 @@ default-root-container-orientation = 'auto'
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 on-focus-changed = [
-  'move-mouse window-lazy-center',
+    'move-mouse window-lazy-center',
 ] # Mouse lazily follows any focus (window or workspace)
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
@@ -73,22 +73,14 @@ preset = 'qwerty'
 inner.horizontal = 16
 inner.vertical = 16
 outer.left = 16
-outer.bottom = 8
+outer.bottom = 16
 outer.top = [
-  #Minimal gaps for the internal monitor
-  { monitor."^Built-in retina display$" = 8 },
-  40,
+    #Minimal gaps for the internal monitor
+    { monitor."^Built-in retina display$" = 8 },
+    40,
 ]
+# outer.top = 5
 outer.right = 16
-
-# monitor-map = [
-#   # See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
-#   # The first matching pattern will be used
-#   { monitor."^LG ULTRAGEAR" = 2 },
-#   { monitor."^Built-in retina display$" = 3 },
-#   { monitor."^DELL G2724D" = 3 },
-#   { monitor."^Dell U2720QM$" = 4 },
-# ]
 
 [workspace-to-monitor-force-assignment]
 1 = 1
@@ -97,7 +89,6 @@ outer.right = 16
 4 = 2
 5 = 2
 6 = 2
-# 7 = [3, 2]
 #   The first matching pattern will be used
 
 
@@ -163,7 +154,6 @@ alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
 alt-6 = 'workspace 6'
-# alt-7 = 'workspace 7'
 
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
@@ -173,9 +163,7 @@ alt-shift-3 = ['move-node-to-workspace 3', 'workspace 3']
 alt-shift-4 = ['move-node-to-workspace 4', 'workspace 4']
 alt-shift-5 = ['move-node-to-workspace 5', 'workspace 5']
 alt-shift-6 = ['move-node-to-workspace 6', 'workspace 6']
-# alt-shift-7 = ['move-node-to-workspace 7', 'workspace 7']
 
-alt-f = 'layout floating tiling'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
@@ -185,54 +173,90 @@ alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 alt-shift-semicolon = 'mode service'
 
+alt-f = 'layout floating tiling'
+
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github≥.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
 r = ['flatten-workspace-tree', 'mode main'] # reset layout
 f = [
-  'layout floating tiling',
-  'mode main',
+    'layout floating tiling',
+    'mode main',
 ] # Toggle between floating and tiling layout
 backspace = ['close-all-windows-but-current', 'mode main']
 
 # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
 #s = ['layout sticky tiling', 'mode main']
 
-# alt-shift-h = ['join-with left', 'mode main']
-# alt-shift-j = ['join-with down', 'mode main']
-# alt-shift-k = ['join-with up', 'mode main']
-# alt-shift-l = ['join-with right', 'mode main']
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
 
 # down = 'volume down'
 # up = 'volume up'
 # shift-down = ['volume set 0', 'mode main']
 
-# applications TODO: preset mappings to workspaces
-# 4990  | com.jetbrains.toolbox            | JetBrains Toolbox
-# 2243  | company.thebrowser.Browser       | Arc
-# 5437  | com.electron.dockerdesktop       | Docker Desktop
-# 51820 | com.apple.TextEdit               | TextEdit
-# 15010 | com.raycast.macos                | Raycast
-# 2259  | com.apple.iWork.Numbers          | Numbers
-# 2271  | com.apple.Passwords              | Passwords
-# 36015 | com.jetbrains.intellij           | IntelliJ IDEA
-# 102   | com.apple.UserNotificationCenter | UserNotificationCenter
-# 11646 | com.google.Chrome                | Google Chrome
-# 2251  | com.googlecode.iterm2            | iTerm2
-# 2241  | com.apple.Preview                | Preview
-# 2233  | com.microsoft.teams2             | Microsoft Teams
-# 20970 | com.apple.iCal                   | Calendar
-# 27874 | com.microsoft.VSCode             | Code
-# 2261  | com.apple.Notes                  | Notes
-# 2283  | com.apple.finder                 | Finder
-# 2220  | com.brave.Browser                | Brave Browser
-# 72975 | com.mitchellh.ghostty            | Ghostty
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+run = ['move-node-to-workspace 5']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = ['move-node-to-workspace 6']
+
+# [[on-window-detected]]
+# if.app-id = 'com.apple.ActivityMonitor'
+# run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.googlecode.iterm2'
+run = ['move-node-to-workspace 5']
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = ['layout floating', 'move-node-to-workspace 4']
 
 [[on-window-detected]]
 if.app-id = 'com.apple.finder'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-id = 'com.bitwarden.desktop'
+if.app-id = 'com.apidog.app'
+run = ['move-node-to-workspace 6']
+
+[[on-window-detected]]
+if.app-id = 'com.jetbrains.intellij'
+run = ['move-node-to-workspace 4']
+
+[[on-window-detected]]
+if.app-id = 'com.electron.pritunl'
+run = ['layout floating', 'move-node-to-workspace 3']
+
+[[on-window-detected]]
+if.app-id = 'com.electron.dockerdesktop'
+run = ['layout floating', 'move-node-to-workspace 3']
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
 run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = ['layout floating', 'move-node-to-workspace 3']
+
+# 17783 | com.apple.iCal             | Calendar
+# 17781 | com.apple.Preview          | Preview
+# 30016 | com.apple.iWork.Numbers    | Numbers
+# 27260 | company.thebrowser.Browser | Arc
+# 30554 | com.apple.TextEdit         | TextEdit
+# 17774 | com.google.Chrome          | Google Chrome
+# 16568 | com.mitchellh.ghostty      | Ghostty
+# 17780 | notion.id                  | Notion
+# 40698 | com.tidal.desktop          | TIDAL
+# 17786 | md.obsidian                | Obsidian
+# 17791 | com.postmanlabs.mac        | Postman
+# 17789 | com.apple.Passwords        | Passwords
+
+

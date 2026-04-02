@@ -26,10 +26,13 @@ volume_icon=(
   label.font="$FONT:Regular:14.0"
 )
 
+
+
 sketchybar --add slider volume right            \
            --set volume "${volume_slider[@]}"   \
            --subscribe volume volume_change     \
                               mouse.clicked     \
            --add item volume_icon right         \
            --set volume_icon "${volume_icon[@]}"
+
 
