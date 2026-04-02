@@ -1,0 +1,17 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "bindings": {
+      "shift-escape": "workspace::ToggleBottomDock", // Toggle terminal
+      "shift-cmd-down": "editor::AddSelectionBelow", // Insert cursor below
+      "shift-cmd-up": "editor::AddSelectionAbove", // Insert cursor above
+      "alt-space": "editor::ShowCompletions", // Show completions
+    },
+  },
+]

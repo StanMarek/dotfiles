@@ -1,0 +1,167 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+    "session": {
+        "trust_all_worktrees": true,
+    },
+    "buffer_line_height": "comfortable",
+    "which_key": {
+        "enabled": false,
+    },
+    "formatter": "prettier",
+    "ui_font_family": ".ZedMono",
+    "ui_font_features": {
+        // Enable ligatures:
+        "calt": true,
+    },
+    "buffer_font_family": ".ZedMono",
+    "format_on_save": "on",
+    "base_keymap": "JetBrains",
+    "inlay_hints": {
+        "enabled": false,
+    },
+
+    "cursor_blink": true,
+    "vim": {
+        "toggle_relative_line_numbers": false,
+    },
+    "show_wrap_guides": true,
+    "git_panel": {
+        "sort_by_path": false,
+        "status_style": "label_color",
+        "tree_view": true,
+        "collapse_untracked_diff": false,
+    },
+    "current_line_highlight": "all",
+    "text_rendering_mode": "platform_default",
+    "window_decorations": "client",
+    "edit_predictions": {
+        "provider": "copilot",
+        "copilot": {
+            "enable_next_edit_suggestions": true,
+        },
+    },
+    "tab_size": 4,
+    "restore_on_startup": "last_workspace",
+    "colorize_brackets": true,
+    "toolbar": {
+        "code_actions": true,
+        "breadcrumbs": true,
+    },
+    "minimap": {
+        "thumb": "always",
+        "max_width_columns": 90,
+        "display_in": "all_editors",
+        "show": "always",
+    },
+    "autosave": "on_focus_change",
+    "notification_panel": {
+        "button": true,
+    },
+    "outline_panel": {
+        "button": true,
+    },
+    "use_smartcase_search": true,
+    "zoomed_padding": true,
+    "active_pane_modifiers": {},
+    "centered_layout": {
+        "right_padding": null,
+        "left_padding": null,
+    },
+    "preview_tabs": {
+        "enable_preview_from_file_finder": true,
+    },
+    "debugger": {
+        "button": true,
+    },
+    "search": {
+        "regex": true,
+        "button": true,
+    },
+    "diagnostics": {
+        "button": true,
+    },
+    "status_bar": {
+        "cursor_position_button": true,
+        "active_language_button": true,
+    },
+    "tab_bar": {
+        "show_pinned_tabs_in_separate_row": false,
+        "show_tab_bar_buttons": true,
+        "show_nav_history_buttons": true,
+        "show": true,
+    },
+    "project_panel": {
+        "hide_hidden": false,
+        "sticky_scroll": true,
+        "scrollbar": {
+            "show": "auto",
+        },
+        "indent_size": 16,
+        "folder_icons": true,
+        "entry_spacing": "standard",
+        "hide_root": false,
+        "git_status": true,
+        "file_icons": true,
+        "dock": "left",
+        "button": true,
+        "hide_gitignore": false,
+    },
+    "disable_ai": false,
+    "git": {
+        "branch_picker": {
+            "show_author_name": true,
+        },
+        "inline_blame": {
+            "show_commit_summary": true,
+        },
+        "blame": {
+            "show_avatar": true,
+        },
+    },
+    "helix_mode": false,
+    "vim_mode": false,
+    "use_system_window_tabs": false,
+    "bottom_dock_layout": "contained",
+    "tabs": {
+        "show_diagnostics": "all",
+        "show_close_button": "hover",
+        "close_position": "left",
+        "file_icons": true,
+        "git_status": true,
+    },
+    "title_bar": {
+        "show_onboarding_banner": true,
+        "show_project_items": true,
+        "show_branch_name": true,
+        "show_menus": false,
+        "show_sign_in": true,
+        "show_user_picture": true,
+        "show_branch_icon": true,
+    },
+    "prettier": {
+        "allowed": false,
+    },
+    "telemetry": {
+        "diagnostics": false,
+        "metrics": false,
+    },
+    "icon_theme": {
+        "mode": "system",
+        "light": "Catppuccin Mocha",
+        "dark": "Catppuccin Mocha",
+    },
+    "ui_font_size": 16,
+    "buffer_font_size": 15,
+    "theme": {
+        "mode": "dark",
+        "light": "Catppuccin Iced Latte (Blur)",
+        "dark": "Vesper Blur",
+    },
+}
