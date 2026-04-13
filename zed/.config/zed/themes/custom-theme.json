@@ -46,6 +46,7 @@
         "tab.inactive_background": "#00000000",
         "tab.active_background": "#1C1C1C",
         "panel.background": "#00000000",
+        "panel.overlay_background": "#161616",
         "panel.focused_border": "#909090",
         "panel.indent_guide": "#282828",
         "panel.indent_guide_active": "#505050",
